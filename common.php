@@ -246,7 +246,7 @@ function get_csv_data() {
       APP_INPUT_ID => $id,
       APP_INPUT_URL => $assoc[ APP_FIELD_URL ],
       APP_INPUT_PROJECT_NAME => $assoc[ APP_FIELD_PROJECT_NAME ],
-      APP_INPUT_RANK => intval( $assoc[ APP_FIELD_RANK ] ?? 0 ),
+      APP_INPUT_RANK => 100 + $id,
       APP_INPUT_BIZARRO_WORLD => $assoc[ APP_FIELD_BIZARRO_WORLD ] ?? '',
       APP_INPUT_SIDE_EFFECTS => $assoc[ APP_FIELD_SIDE_EFFECTS ] ?? '',
       APP_INPUT_OUT_OF_SPEC => $assoc[ APP_FIELD_OUT_OF_SPEC ] ?? '',
@@ -268,4 +268,55 @@ function get_csv_data() {
 
   return $result;
 
+}
+
+function process_csv( $csv_file, &$n ) {
+
+  $path = $csv_file;
+
+  if (!file_exists($path)) {
+      throw new RuntimeException("File not found: $path");
+  }
+
+  if (($fh = fopen($path, 'r')) === false) {
+      throw new RuntimeException("Unable to open file: $path");
+  }
+
+  $headers = fgetcsv($fh, 0, ',', '"', '\\'); // first line => headers
+  if ($headers === false) {
+      fclose($fh);
+      throw new RuntimeException("Empty file or invalid CSV");
+  }
+
+  while (($row = fgetcsv($fh, 0, ',', '"', '\\')) !== false) {
+      $assoc = array_combine($headers, $row);
+      $n++;
+      process_row($assoc, $n);
+  }
+
+  fclose($fh);
+
+}
+
+function process_row( array $row, $n ): void {
+
+  $url = henc( $row[ 'URL' ] );
+  $project = henc( $row[ 'Project Name' ] );
+
+  echo "<tr>\n";
+  echo "<td class='right'>$n</td>\n";
+  echo "<td><a href=\"$url\">$project</a></td>\n";
+  echo "</tr>\n";
+
+}
+
+function henc( $string ) { return htmlspecialchars( strval($string) ); }
+
+function get_csv(string $dir): ?string {
+    if (!is_dir($dir)) return null;
+    // GLOB_BRACE matches both .csv and .CSV
+    $files = glob(rtrim($dir, DIRECTORY_SEPARATOR) . '/*.{csv,CSV}', GLOB_BRACE);
+    if (!$files) return null;
+    // $files is sorted by filename; return the first match
+    return $files[0];
 }

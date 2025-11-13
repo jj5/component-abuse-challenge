@@ -6,6 +6,8 @@
   if (!tbody) return console.log( 'Table body not found' );
 
   function fix_rank() {
+    // 2025-11-13 jj5 - OLD: we don't need to do this anymore...
+    return false;
     const rows = Array.from(tbody.rows);
     rows.forEach((row, idx) => {
       const rankCell = row.querySelector('.row-rank');
