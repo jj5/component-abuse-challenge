@@ -120,6 +120,21 @@ function parse_shorthand_number($s, $binary = false, $returnFloat = false) {
 
 function get_hackaday_io_stats( $url ) {
 
+  if ( strpos( $url, 'https://hackaday.io' ) !== 0 ) {
+
+    error_log( "Invalid Hackaday.io URL: $url" );
+
+    return [
+        'views' => -1,
+        'comments' => -1,
+        'followers' => -1,
+        'likes' => -1,
+    ];
+
+  }
+
+  error_log( "Fetching stats from: $url" );
+
   $userAgent = 'Mozilla/5.0 (X11; Linux x86_64; rv:142.0) Gecko/20100101 Firefox/142.0';
 
   // Build stream context with custom header
@@ -162,6 +177,17 @@ function get_hackaday_io_stats( $url ) {
   preg_match( '|<span title="Likes">(.*)</span>|', $html, $matches );
 
   $likes = $matches[1] ?? '';
+
+  if ( $views === '' ) {
+
+    return [
+        'views' => -1,
+        'comments' => -1,
+        'followers' => -1,
+        'likes' => -1,
+    ];
+
+  }
 
   return [
       'views' => parse_shorthand_number( $views ),
@@ -221,11 +247,17 @@ function get_csv_data() {
       APP_INPUT_URL => $assoc[ APP_FIELD_URL ],
       APP_INPUT_PROJECT_NAME => $assoc[ APP_FIELD_PROJECT_NAME ],
       APP_INPUT_RANK => intval( $assoc[ APP_FIELD_RANK ] ?? 0 ),
-      APP_INPUT_NOTES => $assoc[ APP_FIELD_NOTES ] ?? '',
       APP_INPUT_BIZARRO_WORLD => $assoc[ APP_FIELD_BIZARRO_WORLD ] ?? '',
       APP_INPUT_SIDE_EFFECTS => $assoc[ APP_FIELD_SIDE_EFFECTS ] ?? '',
       APP_INPUT_OUT_OF_SPEC => $assoc[ APP_FIELD_OUT_OF_SPEC ] ?? '',
       APP_INPUT_JUNK_BOX_SUBSTITUTIONS => $assoc[ APP_FIELD_JUNK_BOX_SUBSTITUTIONS ] ?? '',
+      APP_INPUT_NOTES => $assoc[ APP_FIELD_NOTES ] ?? '',
+      APP_INPUT_VIEWS => '',
+      APP_INPUT_COMMENTS => '',
+      APP_INPUT_FOLLOWERS => '',
+      APP_INPUT_LIKES => '',
+      APP_INPUT_HAS_SCHEMATICS => '',
+      APP_INPUT_HAS_CODE => '',
     ];
 
     $result[] = $row;

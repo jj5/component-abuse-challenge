@@ -216,10 +216,10 @@ html { max-width: unset;}
         $url = $row['url'] ?? '';
         $project_name = $row['project_name'] ?? '';
         $rank = isset($row['rank']) ? (int)$row['rank'] : 0;
-        $timelords = !empty($row['timelords']);
-        $ridiculous = !empty($row['ridiculous']);
-        $clockwork = !empty($row['clockwork']);
-        $could_have_used_a_555 = !empty($row['could_have_used_a_555']);
+        $bizarro_world = !empty($row['bizarro_world']);
+        $side_effects = !empty($row['side_effects']);
+        $out_of_spec = !empty($row['out_of_spec']);
+        $junk_box_substitutions = !empty($row['junk_box_substitutions']);
         $notes = $row['notes'] ?? '';
         $views = $row['views'] ?? '';
         $comments = $row['comments'] ?? '';
