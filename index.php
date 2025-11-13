@@ -72,6 +72,9 @@ function handle_load() {
     <h1>Component Abuse Challenge</h1>
     <p>This is for judging the <a href="https://hackaday.io/contest/204037-component-abuse-challenge">Component Abuse Challenge</a>.</p>
 
+    <h2>Setup</h2>
+    <p>Copy your CSV file into the <code>dat/</code> subdirectory. Then run <code>bin/init.php</code> from the command-line to initialize the project. Once that's done you're ready to <a href="manage.php">manage</a> your rankings.</p>
+
     <h2>Honorable Mention Categories</h2>
     <p><b>Bizarro World:</b> There is a duality in almost every component out there. Speakers are microphones, LEDs are light sensors, and peltier coolers generate electricity. Turn the parts upside down and show us what they can do.</p>
     <p><b>Side Effects:</b> Most of the time, you’re sad when a part’s spec varies with temperature. Turn those lemons into lemonade, or better yet, thermometers.</p>
